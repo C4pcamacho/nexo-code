@@ -128,7 +128,7 @@ class Handler(SimpleHTTPRequestHandler):
         path = parsed.path
         try:
             if path == "/api/health":
-                return self.send_json({"ok": True, "name": "NEXO CODE", "version": "0.3.0",
+                return self.send_json({"ok": True, "name": "NEXO CODE", "version": "0.3.1",
                                        "workspace": str(WORKSPACE), "brain": "neuro-inspired-circuit-v1"})
             if path == "/api/brain/analyze":
                 from cognition import analyze_workspace
@@ -236,7 +236,14 @@ class Handler(SimpleHTTPRequestHandler):
             return self.send_json({"error": "Error interno: " + str(e)}, 500)
 
 if __name__ == "__main__":
-    print("NEXO CODE 0.3.0")
+    print("NEXO CODE 0.3.1")
     print("Workspace:", WORKSPACE)
     print(f"Abre http://{HOST}:{PORT}")
-    ThreadingHTTPServer((HOST, PORT), Handler).serve_forever()
+    try:
+        ThreadingHTTPServer((HOST, PORT), Handler).serve_forever()
+    except OSError as exc:
+        if getattr(exc, "errno", None) == 98:
+            print(f"\nEl puerto {PORT} ya está ocupado.")
+            print("Detén la instancia anterior de NEXO CODE (Ctrl+C en su Termux) y vuelve a iniciar.")
+        else:
+            raise

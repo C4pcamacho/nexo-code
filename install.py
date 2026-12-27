@@ -5,7 +5,7 @@ if sys.version_info < (3, 10):
     raise SystemExit("NEXO CODE necesita Python 3.10 o superior.")
 for name in ("data", "workspace"):
     (BASE / name).mkdir(exist_ok=True)
-print("\nNEXO CODE: instalación local verificada.")
+print("\nNEXO CODE: instalación local verificada · versión 0.3.1.")
 print("No necesita pip ni dependencias externas.")
 print("Workspace:", BASE / "workspace")
 print("Iniciando servidor local...\n")

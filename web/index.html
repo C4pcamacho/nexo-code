@@ -3,64 +3,135 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0f0f17">
-  <meta name="description" content="NEXO CODE — agente de programación modular">
+  <meta name="theme-color" content="#0b0c10">
+  <meta name="description" content="NEXO CODE — asistente local de desarrollo y circuito cognitivo experimental.">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="stylesheet" href="/style.css">
-  <title>NEXO CODE</title>
+  <link rel="stylesheet" href="/style.css?v=031">
+  <title>NEXO CODE — Tu espacio inteligente</title>
 </head>
 <body>
-  <header class="top">
-    <div class="brand"><span class="mark">N</span><div><strong>NEXO CODE</strong><small>Developer Agent · 0.2.0</small></div></div>
-    <div id="connection" class="status"><i></i> Comprobando</div>
-  </header>
-  <main>
-    <section class="hero">
-      <p class="eyebrow">TU ESPACIO DE DESARROLLO</p>
-      <h1>Construyamos<br><span>algo inteligente.</span></h1>
-      <p class="muted">Un núcleo local para explorar proyectos, organizar misiones y preparar el futuro agente de programación.</p>
-    </section>
-    <section class="stats">
-      <article><small>ARCHIVOS</small><strong id="fileCount">—</strong></article>
-      <article><small>MISIONES</small><strong id="taskCount">—</strong></article>
-      <article><small>MOTOR IA</small><strong>En preparación</strong></article>
-    </section>
-    <nav class="tabs">
-      <button class="tab active" data-tab="projects">Proyecto</button>
-      <button class="tab" data-tab="tasks">Misiones</button>
-      <button class="tab" data-tab="git">Git</button>
-      <button class="tab" data-tab="brain">Cerebro</button>
-    </nav>
-    <section id="projects" class="panel active">
-      <div class="section-head"><div><h2>Explorador</h2><p class="muted" id="workspace">Espacio de trabajo</p></div><button class="small-btn" id="refresh">Actualizar</button></div>
-      <div id="fileList" class="file-list"><p class="muted">Cargando archivos…</p></div>
-      <div class="reader"><div class="reader-head"><strong id="fileName">Visor de código</strong><span id="fileSize"></span></div><pre id="fileContent">Selecciona un archivo para leerlo.</pre></div>
-    </section>
-    <section id="tasks" class="panel">
-      <div class="section-head"><div><h2>Misiones</h2><p class="muted">Organiza el trabajo de NEXO.</p></div></div>
-      <form id="taskForm" class="task-form">
-        <input id="taskTitle" maxlength="160" placeholder="Ej. Analizar arquitectura del proyecto" required>
-        <textarea id="taskDescription" maxlength="4000" rows="3" placeholder="Describe qué queremos conseguir…"></textarea>
-        <button class="primary" type="submit">Crear misión</button>
-      </form>
-      <div id="taskList" class="task-list"></div>
-    </section>
-    <section id="git" class="panel">
-      <div class="section-head"><div><h2>Estado Git</h2><p class="muted">Solo lectura en esta versión.</p></div><button class="small-btn" id="gitRefresh">Actualizar</button></div>
-      <pre id="gitStatus" class="terminal">Consultando Git…</pre>
-      <h3>Diff de trabajo</h3><pre id="gitDiff" class="terminal">Sin consultar.</pre>
-    </section>
-    <section id="brain" class="panel">
-      <div class="section-head"><div><h2>Cerebro de NEXO</h2><p class="muted">Análisis transparente y memoria del proyecto.</p></div><button class="small-btn" id="analyze">Analizar</button></div>
-      <div class="brain-card"><strong id="brainMode">Motor simbólico · v1</strong><p class="muted">Organiza señales, revisa sintaxis Python y propone próximos pasos. Todavía no es una red neuronal entrenada ni modifica código por su cuenta.</p></div>
-      <div id="analysisResults" class="analysis-results"><p class="muted">Pulsa Analizar para revisar el workspace.</p></div>
-      <h3>Memoria del proyecto</h3>
-      <form id="memoryForm" class="task-form"><textarea id="memoryText" maxlength="3000" rows="3" placeholder="Decisiones, arquitectura, reglas o contexto importante…" required></textarea><button class="primary" type="submit">Guardar memoria</button></form>
-      <div id="memoryList" class="task-list"></div>
-    </section>
-    <section class="notice"><strong>NEXO CODE 0.2.0 · Núcleo seguro</strong><p>El agente puede analizar y proponer mejoras. No cambia su propio código ni el de tus proyectos sin una futura revisión y aprobación explícita. El motor actual es simbólico; la conexión a un modelo neuronal local o remoto será un módulo independiente.</p></section>
-  </main>
-  <footer>Hecho para crecer, módulo a módulo. <span>NEXO CODE</span></footer>
-  <script src="/app.js"></script>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-go="chat" aria-label="NEXO CODE inicio">
+        <span class="brand-mark">N<span class="brand-core"></span></span>
+        <span class="brand-copy"><strong>NEXO<span>CODE</span></strong><small>LOCAL INTELLIGENCE</small></span>
+      </a>
+      <div class="side-label">ESPACIO</div>
+      <nav class="side-nav" aria-label="Navegación principal">
+        <button class="nav-item active" data-view="chat"><span class="nav-icon">✳</span><span>Conversación</span><kbd>01</kbd></button>
+        <button class="nav-item" data-view="brain"><span class="nav-icon">⌘</span><span>Cerebro</span><kbd>02</kbd></button>
+        <button class="nav-item" data-view="workspace"><span class="nav-icon">▤</span><span>Workspace</span><kbd>03</kbd></button>
+        <button class="nav-item" data-view="tasks"><span class="nav-icon">◷</span><span>Misiones</span><kbd>04</kbd></button>
+        <button class="nav-item" data-view="git"><span class="nav-icon">⑂</span><span>Git</span><kbd>05</kbd></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-status"><span class="status-dot" id="sideDot"></span><div><strong id="sideStatus">Comprobando sistema</strong><small>ENTORNO LOCAL</small></div></div>
+        <div class="version">NEXO CODE <span>0.3.1</span></div>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <button class="mobile-brand" data-go="chat"><span class="mini-mark">N</span><strong>NEXO CODE</strong></button>
+        <div class="breadcrumb"><span>WORKSPACE</span><b>/</b><strong id="currentSection">CONVERSACIÓN</strong></div>
+        <div class="top-actions">
+          <span class="connection" id="connection"><i class="status-dot"></i><span>Comprobando</span></span>
+          <button class="icon-button" id="clearChat" title="Nueva conversación" aria-label="Nueva conversación">＋</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="view active" id="view-chat">
+          <div class="chat-layout">
+            <div class="chat-main">
+              <div class="chat-heading">
+                <div class="eyebrow"><span class="live-pulse"></span> NEXO · INTERFAZ CONVERSACIONAL</div>
+                <h1>¿Qué vamos a<br><em>construir hoy?</em></h1>
+                <p class="subheading">Piensa en voz alta. Organiza ideas. Analiza tu proyecto.<br>NEXO procesará tu solicitud con su circuito cognitivo local.</p>
+              </div>
+
+              <div class="conversation" id="conversation" aria-live="polite">
+                <article class="message assistant-message welcome-message">
+                  <div class="avatar">N<span></span></div>
+                  <div class="message-body">
+                    <div class="message-meta"><strong>NEXO</strong><span>INICIO DEL SISTEMA</span></div>
+                    <div class="bubble">
+                      <p>Hola. Soy NEXO, tu entorno local de desarrollo.</p>
+                      <p>Puedo analizar lo que escribes, activar módulos de mi circuito, recuperar recuerdos guardados y proponer pasos de trabajo.</p>
+                      <p class="message-note">Mi motor actual es un circuito cognitivo experimental; todavía no soy un modelo de lenguaje generativo.</p>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="suggestions" id="suggestions">
+                <button class="suggestion" data-prompt="Analiza el estado de mi proyecto y dime qué debería revisar primero."><span>⌕</span> Analiza mi proyecto</button>
+                <button class="suggestion" data-prompt="Ayúdame a organizar los próximos pasos de desarrollo."><span>↗</span> Organizar próximos pasos</button>
+                <button class="suggestion" data-prompt="¿Qué recuerdas de las decisiones guardadas en tu memoria?"><span>◈</span> Consultar memoria</button>
+              </div>
+
+              <form class="composer" id="chatForm">
+                <label class="sr-only" for="messageInput">Escribe un mensaje para NEXO</label>
+                <textarea id="messageInput" rows="1" maxlength="2000" placeholder="Escribe un mensaje para NEXO..." required></textarea>
+                <div class="composer-bottom">
+                  <span><i class="tiny-lock"></i> PROCESAMIENTO LOCAL · SIN ENVÍO A LA NUBE</span>
+                  <button class="send-button" id="sendButton" type="submit"><span>Enviar</span><b>↑</b></button>
+                </div>
+              </form>
+              <div class="chat-disclaimer">NEXO puede analizar y proponer. No ejecuta cambios ni comandos automáticamente.</div>
+            </div>
+
+            <aside class="insight-panel">
+              <div class="insight-title"><span>◈</span><strong>ACTIVIDAD DEL SISTEMA</strong></div>
+              <div class="system-card">
+                <div class="system-orb"><div class="orb-ring"></div><div class="orb-core">N</div></div>
+                <strong id="brainState">En espera</strong>
+                <small id="brainStateDetail">El circuito está preparado para recibir una solicitud.</small>
+              </div>
+              <div class="insight-block">
+                <div class="block-head"><span>ÚLTIMO PROCESO</span><span class="muted-tag" id="processTag">SIN DATOS</span></div>
+                <div id="miniActivity" class="mini-activity"><p class="empty-hint">Cuando envíes un mensaje, aquí aparecerán los módulos activados.</p></div>
+              </div>
+              <div class="insight-block memory-preview">
+                <div class="block-head"><span>MEMORIA RELACIONADA</span><button class="text-button" data-go="brain">VER TODO ↗</button></div>
+                <div id="miniMemories"><p class="empty-hint">Todavía no hay recuerdos asociados a esta conversación.</p></div>
+              </div>
+              <div class="local-note"><span>◉</span><p><strong>Tu espacio permanece local.</strong><br>Los datos se guardan en este dispositivo.</p></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-brain">
+          <div class="page-heading"><div class="eyebrow">ARQUITECTURA COGNITIVA</div><h1>El <em>cerebro</em> de NEXO</h1><p>Observa cómo se propagan las señales y qué recuerdos influyen en cada proceso.</p></div>
+          <div class="brain-overview">
+            <div class="panel-card circuit-card"><div class="panel-head"><div><span class="panel-kicker">CIRCUITO ACTUAL</span><h2>Red de módulos</h2></div><span class="tag">NEURO-INSPIRED V1</span></div><div id="brainModules" class="brain-modules"><p class="empty-hint">Envía un mensaje para visualizar la actividad.</p></div></div>
+            <div class="panel-card"><div class="panel-head"><div><span class="panel-kicker">MOTOR</span><h2>Estado cognitivo</h2></div></div><p class="body-copy">El motor utiliza unidades especializadas, propagación de señales ponderadas y asociaciones persistentes. No es una red biológica ni un LLM entrenado.</p><div class="metric-row"><span>Aprendizaje</span><strong>Feedback humano</strong></div><div class="metric-row"><span>Ejecución autónoma</span><strong class="red-text">Desactivada</strong></div><div class="metric-row"><span>Modelo generativo</span><strong>No conectado</strong></div></div>
+          </div>
+          <div class="panel-card plan-card"><div class="panel-head"><div><div><span class="panel-kicker">TRAZA DE RAZONAMIENTO</span><h2>Plan propuesto</h2></div></div></div><div id="brainPlan"><p class="empty-hint">El plan aparecerá después de procesar un mensaje.</p></div></div>
+          <div class="panel-card memory-card"><div class="panel-head"><div><div><span class="panel-kicker">MEMORIA PERSISTENTE</span><h2>Recuerdos del proyecto</h2></div></div></div><form id="memoryForm" class="memory-form"><textarea id="memoryText" rows="2" maxlength="3000" placeholder="Guarda una decisión, una regla o contexto importante..." required></textarea><button class="primary-button" type="submit">Guardar recuerdo <b>＋</b></button></form><div id="memoryList" class="memory-list"><p class="empty-hint">Cargando memoria…</p></div></div>
+        </section>
+
+        <section class="view" id="view-workspace">
+          <div class="page-heading"><div class="eyebrow">ARCHIVOS Y CÓDIGO</div><h1>Tu <em>workspace</em></h1><p>Explora y lee archivos de tu espacio de trabajo local.</p></div>
+          <div class="panel-card"><div class="panel-head"><div><span class="panel-kicker">EXPLORADOR</span><h2>Archivos del proyecto</h2></div><button class="outline-button" id="refresh">Actualizar ↻</button></div><p class="workspace-path" id="workspace">Ruta del espacio de trabajo</p><div id="fileList" class="file-list"><p class="empty-hint">Cargando archivos…</p></div><div class="code-reader"><div class="reader-head"><strong id="fileName">Visor de código</strong><span id="fileSize"></span></div><pre id="fileContent">Selecciona un archivo para leerlo.</pre></div></div>
+          <div class="panel-card audit-card"><div class="panel-head"><div><span class="panel-kicker">AUDITORÍA ESTÁTICA</span><h2>Revisión del proyecto</h2></div><button class="primary-button" id="analyze">Analizar ahora ↗</button></div><div id="analysisResults"><p class="empty-hint">El análisis no ejecuta el código que inspecciona.</p></div></div>
+        </section>
+
+        <section class="view" id="view-tasks">
+          <div class="page-heading"><div class="eyebrow">ORGANIZACIÓN</div><h1>Centro de <em>misiones</em></h1><p>Divide el trabajo en objetivos pequeños y sigue su progreso.</p></div>
+          <div class="panel-card"><div class="panel-head"><div><span class="panel-kicker">NUEVO OBJETIVO</span><h2>Crear misión</h2></div></div><form id="taskForm" class="task-form"><input id="taskTitle" maxlength="160" placeholder="Nombre de la misión" required><textarea id="taskDescription" maxlength="4000" rows="3" placeholder="Describe qué queremos conseguir..."></textarea><button class="primary-button" type="submit">Crear misión <b>＋</b></button></form></div>
+          <div class="panel-card"><div class="panel-head"><div><span class="panel-kicker">SEGUIMIENTO</span><h2>Tus misiones</h2></div><span class="tag" id="taskCount">0 MISIONES</span></div><div id="taskList" class="task-list"><p class="empty-hint">Cargando misiones…</p></div></div>
+        </section>
+
+        <section class="view" id="view-git">
+          <div class="page-heading"><div class="eyebrow">CONTROL DE VERSIONES</div><h1>Estado de <em>Git</em></h1><p>Consulta el estado y las diferencias del repositorio asociado al workspace.</p></div>
+          <div class="panel-card"><div class="panel-head"><div><span class="panel-kicker">REPOSITORIO</span><h2>Estado actual</h2></div><button class="outline-button" id="gitRefresh">Actualizar ↻</button></div><pre id="gitStatus" class="terminal">Consultando Git…</pre><div class="panel-head diff-head"><div><span class="panel-kicker">CAMBIOS LOCALES</span><h2>Diff</h2></div></div><pre id="gitDiff" class="terminal">Sin consultar.</pre><p class="safe-note">Modo de solo lectura. NEXO no realiza commits, pushes ni modifica ramas.</p></div>
+        </section>
+      </main>
+      <footer class="app-footer"><span>✳ NEXO CODE</span><span>HECHO PARA CRECER, MÓDULO A MÓDULO.</span><span>0.3.1</span></footer>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js?v=031"></script>
 </body>
 </html>
