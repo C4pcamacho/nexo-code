@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+data/*.sqlite3
+workspace/
+.env
+.env.*
+*.gguf
+*.keystore
+*.jks
+signing-key-info.txt
