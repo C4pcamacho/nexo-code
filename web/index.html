@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0f0f17">
+  <meta name="description" content="NEXO CODE — agente de programación modular">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <title>NEXO CODE</title>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="mark">N</span><div><strong>NEXO CODE</strong><small>Developer Agent · 0.2.0</small></div></div>
+    <div id="connection" class="status"><i></i> Comprobando</div>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">TU ESPACIO DE DESARROLLO</p>
+      <h1>Construyamos<br><span>algo inteligente.</span></h1>
+      <p class="muted">Un núcleo local para explorar proyectos, organizar misiones y preparar el futuro agente de programación.</p>
+    </section>
+    <section class="stats">
+      <article><small>ARCHIVOS</small><strong id="fileCount">—</strong></article>
+      <article><small>MISIONES</small><strong id="taskCount">—</strong></article>
+      <article><small>MOTOR IA</small><strong>En preparación</strong></article>
+    </section>
+    <nav class="tabs">
+      <button class="tab active" data-tab="projects">Proyecto</button>
+      <button class="tab" data-tab="tasks">Misiones</button>
+      <button class="tab" data-tab="git">Git</button>
+      <button class="tab" data-tab="brain">Cerebro</button>
+    </nav>
+    <section id="projects" class="panel active">
+      <div class="section-head"><div><h2>Explorador</h2><p class="muted" id="workspace">Espacio de trabajo</p></div><button class="small-btn" id="refresh">Actualizar</button></div>
+      <div id="fileList" class="file-list"><p class="muted">Cargando archivos…</p></div>
+      <div class="reader"><div class="reader-head"><strong id="fileName">Visor de código</strong><span id="fileSize"></span></div><pre id="fileContent">Selecciona un archivo para leerlo.</pre></div>
+    </section>
+    <section id="tasks" class="panel">
+      <div class="section-head"><div><h2>Misiones</h2><p class="muted">Organiza el trabajo de NEXO.</p></div></div>
+      <form id="taskForm" class="task-form">
+        <input id="taskTitle" maxlength="160" placeholder="Ej. Analizar arquitectura del proyecto" required>
+        <textarea id="taskDescription" maxlength="4000" rows="3" placeholder="Describe qué queremos conseguir…"></textarea>
+        <button class="primary" type="submit">Crear misión</button>
+      </form>
+      <div id="taskList" class="task-list"></div>
+    </section>
+    <section id="git" class="panel">
+      <div class="section-head"><div><h2>Estado Git</h2><p class="muted">Solo lectura en esta versión.</p></div><button class="small-btn" id="gitRefresh">Actualizar</button></div>
+      <pre id="gitStatus" class="terminal">Consultando Git…</pre>
+      <h3>Diff de trabajo</h3><pre id="gitDiff" class="terminal">Sin consultar.</pre>
+    </section>
+    <section id="brain" class="panel">
+      <div class="section-head"><div><h2>Cerebro de NEXO</h2><p class="muted">Análisis transparente y memoria del proyecto.</p></div><button class="small-btn" id="analyze">Analizar</button></div>
+      <div class="brain-card"><strong id="brainMode">Motor simbólico · v1</strong><p class="muted">Organiza señales, revisa sintaxis Python y propone próximos pasos. Todavía no es una red neuronal entrenada ni modifica código por su cuenta.</p></div>
+      <div id="analysisResults" class="analysis-results"><p class="muted">Pulsa Analizar para revisar el workspace.</p></div>
+      <h3>Memoria del proyecto</h3>
+      <form id="memoryForm" class="task-form"><textarea id="memoryText" maxlength="3000" rows="3" placeholder="Decisiones, arquitectura, reglas o contexto importante…" required></textarea><button class="primary" type="submit">Guardar memoria</button></form>
+      <div id="memoryList" class="task-list"></div>
+    </section>
+    <section class="notice"><strong>NEXO CODE 0.2.0 · Núcleo seguro</strong><p>El agente puede analizar y proponer mejoras. No cambia su propio código ni el de tus proyectos sin una futura revisión y aprobación explícita. El motor actual es simbólico; la conexión a un modelo neuronal local o remoto será un módulo independiente.</p></section>
+  </main>
+  <footer>Hecho para crecer, módulo a módulo. <span>NEXO CODE</span></footer>
+  <script src="/app.js"></script>
+</body>
+</html>
